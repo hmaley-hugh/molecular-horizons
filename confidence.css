@@ -1,0 +1,24 @@
+
+#confidenceRow{background:white;border:1px solid var(--border);border-radius:0 0 14px 14px;overflow:hidden;color:#314660;font-size:12px}
+.maincol:has(#confidenceRow:not([hidden])) .viewcontrols{border-radius:0}
+.scoreLine,#localColors,#scoreValue,#colorKey,#colorBands,#colorBands span,.resScore{display:flex;align-items:center}
+.scoreLine{gap:10px;min-height:43px;padding:0 17px}
+#localColors{gap:8px;background:transparent;color:#233957;font-size:13px;font-weight:700;padding:0;min-height:42px}
+.scoreSwitch{display:block;position:relative;background:#8191a9;width:29px;height:17px;border-radius:24px}
+.scoreSwitch:after{content:"";position:absolute;left:3px;top:3px;width:11px;height:11px;border-radius:50%;background:white}
+#localColors[aria-pressed=true] .scoreSwitch{background:#1957e5}
+#localColors[aria-pressed=true] .scoreSwitch:after{left:15px}
+#layerStamp{color:#566e89;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:6px;min-width:0}
+#scoreValue{margin-left:auto;font-weight:600;text-align:right;gap:6px;flex:none;letter-spacing:-.12px;font-variant-numeric:tabular-nums}
+#colorKey{border-top:1px solid #edf1f6;padding:8px 17px;gap:6px 14px;flex-wrap:wrap}
+#colorBands{flex-wrap:wrap;gap:6px 15px;color:#40556e;font-size:11px}
+#colorBands span,.resScore{gap:5px}
+#colorBands i,.resScore i,#scoreValue:before{content:"";width:10px;height:10px;flex:none;border-radius:50%;background:var(--mark);box-shadow:inset 0 0 0 1px #001b4314}
+#showScored{margin-left:auto;min-height:30px}
+#strip.showConfidence button{box-shadow:inset 0 -4px 0 var(--mark)}
+.resScore{font-variant-numeric:tabular-nums;margin:6px 0;font-weight:600}#inspect{max-height:65%;overflow:auto}
+.full #confidenceRow{display:none}
+@media(max-width:680px){.scoreLine{padding:0 10px;gap:7px}#colorKey{padding:8px 11px}#colorBands{gap:6px 10px;font-size:11px}#layerStamp{display:none}#scoreValue{font-size:11px;max-width:57%;flex:0 1 auto}#localColors{font-size:12px;flex-shrink:0}#inspect{max-height:57%}}
+@media(min-width:1121px){#stage{height:clamp(468px,calc(100dvh - 344px),930px)}}
+
+#colorBands .experimentKey{font-weight:650}#colorBands .experimentScope{color:var(--muted)}#scoreValue{line-height:1.35;min-width:0}#scoreValue:before,.resScore i{flex-shrink:0}

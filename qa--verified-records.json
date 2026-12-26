@@ -1,0 +1,83 @@
+{
+  "query": "(EXT_ID:30442991 OR EXT_ID:3993939 OR EXT_ID:31920 OR EXT_ID:10512835 OR EXT_ID:34068693 OR EXT_ID:32210191 OR EXT_ID:1902469 OR EXT_ID:28712806 OR EXT_ID:21885291 OR EXT_ID:1474585 OR EXT_ID:14527397 OR EXT_ID:3041007 OR EXT_ID:12595704) AND SRC:MED",
+  "rows": [
+    {
+      "id": "34068693",
+      "source": "MED",
+      "doi": "10.3390/molecules26092807",
+      "title": "Structural Refolding and Thermal Stability of Myoglobin in the Presence of Mixture of Crowders: Importance of Various Interactions for Protein Stabilization in Crowded Conditions."
+    },
+    {
+      "id": "32210191",
+      "source": "MED",
+      "doi": "10.3390/biom10030490",
+      "title": "Interactions Under Crowding Milieu: Chemical-Induced Denaturation of Myoglobin is Determined by the Extent of Heme Dissociation on Interaction with Crowders."
+    },
+    {
+      "id": "30442991",
+      "source": "MED",
+      "doi": "10.1038/s41598-018-34984-6",
+      "title": "Tracing whale myoglobin evolution by resurrecting ancient proteins."
+    },
+    {
+      "id": "28712806",
+      "source": "MED",
+      "doi": "10.1016/j.str.2017.06.012",
+      "title": "Structures of Human A<sub>1</sub> and A<sub>2A</sub> Adenosine Receptors with Xanthines Reveal Determinants of Selectivity."
+    },
+    {
+      "id": "21885291",
+      "source": "MED",
+      "doi": "10.1016/j.str.2011.06.014",
+      "title": "Structure of the adenosine A(2A) receptor in complex with ZM241385 and the xanthines XAC and caffeine."
+    },
+    {
+      "id": "14527397",
+      "source": "MED",
+      "doi": "10.1016/j.str.2003.09.004",
+      "title": "A closed compact structure of native Ca(2+)-calmodulin."
+    },
+    {
+      "id": "12595704",
+      "source": "MED",
+      "doi": "10.1107/s0907444902023685",
+      "title": "The structure of T6 human insulin at 1.0 A resolution."
+    },
+    {
+      "id": "10512835",
+      "source": "MED",
+      "doi": "10.1016/s0006-3495(99)77056-6",
+      "title": "Crystal structures of myoglobin-ligand complexes at near-atomic resolution."
+    },
+    {
+      "id": "1474585",
+      "source": "MED",
+      "doi": "10.1016/0022-2836(92)90324-d",
+      "title": "Calmodulin structure refined at 1.7 A resolution."
+    },
+    {
+      "id": "1902469",
+      "source": "MED",
+      "doi": "10.1016/s0021-9258(18)92938-8",
+      "title": "Calcium binding to calmodulin and its globular domains."
+    },
+    {
+      "id": "3041007",
+      "source": "MED",
+      "doi": "10.1016/0022-2836(87)90679-6",
+      "title": "Structure of ubiquitin refined at 1.8 A resolution."
+    },
+    {
+      "id": "3993939",
+      "source": "MED",
+      "doi": "10.1016/0003-2697(85)90427-0",
+      "title": "Continuous gas-depletion technique for measuring O2-dissociation curves of high-affinity hemoglobins."
+    },
+    {
+      "id": "31920",
+      "source": "MED",
+      "doi": "10.1016/0005-2795(78)90510-x",
+      "title": "Acid Bohr effects in myoglobin characterized by proton NMR hyperfine shifts and oxygen binding studies."
+    }
+  ]
+}

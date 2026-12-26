@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; worker-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Molecular Horizons · Offline viewer</title>
+<style>/*STYLE*/</style>
+</head>
+<body class="setup">
+<header><div class="wrap head">
+ <div class="brand"><svg class="mark" viewBox="0 0 208 132" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="smHa" x1=".18" y1="0" x2=".7" y2="1">
+  <stop stop-color="#fafcfe"/><stop offset=".22" stop-color="#acb8c8"/><stop offset=".5" stop-color="#505d6c"/><stop offset=".74" stop-color="#121a25"/><stop offset="1" stop-color="#030508"/>
+ </linearGradient>
+ <radialGradient id="smHb" cx=".67" cy=".15" r=".95">
+  <stop stop-color="#fff"/><stop offset=".2" stop-color="#e3e9ee"/><stop offset=".47" stop-color="#818d9c"/><stop offset=".76" stop-color="#333d4a"/><stop offset="1" stop-color="#0a0c0f"/>
+ </radialGradient>
+ <linearGradient id="smHr" x1="0" x2="1" y1="0" y2=".25"><stop stop-color="#5e6976"/><stop offset=".35" stop-color="#f0f4fb"/><stop offset=".63" stop-color="#fff"/><stop offset="1" stop-color="#8291a2"/></linearGradient>
+ <linearGradient id="smHf"><stop stop-color="#8b9aad" stop-opacity="0"/><stop offset=".31" stop-color="#7e8da0"/><stop offset=".51" stop-color="#e2e9f2"/><stop offset=".78" stop-color="#8e9eb0"/><stop offset="1" stop-color="#8b9aad" stop-opacity="0"/></linearGradient>
+ <g id="smHlobes">
+  <path d="M48 60C36 28 58 6 88 16C115 25 134 55 156 60Z" fill="url(#smHa)" stroke="url(#smHr)" stroke-width=".9"/>
+  <path d="M52 60C79 52 95 25 120 16C152 5 170 30 160 60Z" fill="url(#smHb)" stroke="url(#smHr)" stroke-width="1.2"/>
+  <path d="M53 60C80 52 94 29 104 25C119 35 131 52 156 60Z" fill="url(#smHa)" opacity=".95"/>
+  <path d="M51 59.6C79 52 99 19 126 14.4M104 25C120 36 136 54 156 60" stroke="url(#smHr)" stroke-linecap="round" stroke-width="1.5"/>
+ </g>
+</defs>
+<use href="#smHlobes"/><use href="#smHlobes" transform="rotate(180 104 66)"/>
+<path d="M6 64Q104 57 202 64L104 67Z" fill="url(#smHf)"/>
+<path d="M4 67Q104 62 204 67Q104 73 4 67" fill="url(#smHa)"/>
+<path d="M0 66.5H208" stroke="url(#smHr)" stroke-width="1.6"/>
+</svg><span>Molecular Horizons</span></div>
+ <div class="grow"></div>
+ <span class="privacy">[[ShieldCheck]] Offline</span>
+ <button type="button" class="square" id="themeMode" title="Change display theme" aria-label="Change display theme"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></button>
+ <button class="plain" id="guide" aria-label="Viewer guide">[[CircleHelp]]<span>Guide</span></button>
+ <button id="askStudio" aria-label="Ask Horizons" class="primary" aria-controls="chatPanel" aria-expanded="false"><svg class="spark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m11 4 1.8 5.1 5.2 2-5.2 1.8L11 18l-1.9-5.1L4 11l5.1-1.9L11 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 2v5M16.5 4.5h5M5 16v5m-2.5-2.5h5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg><span>Ask Horizons</span></button>
+ <button id="open" class="plain" title="Choose a local structure for a new study" aria-label="Choose a local structure for a new study">[[Upload]]<span>Open file</span></button>
+</div></header>
+<section id="intake" aria-label="Set up a study">
+ <div class="conversation">
+  <div id="intro">
+   <svg id="glyph" viewBox="0 0 208 132" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="lgHa" x1=".18" y1="0" x2=".7" y2="1">
+  <stop stop-color="#fafcfe"/><stop offset=".22" stop-color="#acb8c8"/><stop offset=".5" stop-color="#505d6c"/><stop offset=".74" stop-color="#121a25"/><stop offset="1" stop-color="#030508"/>
+ </linearGradient>
+ <radialGradient id="lgHb" cx=".67" cy=".15" r=".95">
+  <stop stop-color="#fff"/><stop offset=".2" stop-color="#e3e9ee"/><stop offset=".47" stop-color="#818d9c"/><stop offset=".76" stop-color="#333d4a"/><stop offset="1" stop-color="#0a0c0f"/>
+ </radialGradient>
+ <linearGradient id="lgHr" x1="0" x2="1" y1="0" y2=".25"><stop stop-color="#5e6976"/><stop offset=".35" stop-color="#f0f4fb"/><stop offset=".63" stop-color="#fff"/><stop offset="1" stop-color="#8291a2"/></linearGradient>
+ <linearGradient id="lgHf"><stop stop-color="#8b9aad" stop-opacity="0"/><stop offset=".31" stop-color="#7e8da0"/><stop offset=".51" stop-color="#e2e9f2"/><stop offset=".78" stop-color="#8e9eb0"/><stop offset="1" stop-color="#8b9aad" stop-opacity="0"/></linearGradient>
+ <g id="lgHlobes">
+  <path d="M48 60C36 28 58 6 88 16C115 25 134 55 156 60Z" fill="url(#lgHa)" stroke="url(#lgHr)" stroke-width=".9"/>
+  <path d="M52 60C79 52 95 25 120 16C152 5 170 30 160 60Z" fill="url(#lgHb)" stroke="url(#lgHr)" stroke-width="1.2"/>
+  <path d="M53 60C80 52 94 29 104 25C119 35 131 52 156 60Z" fill="url(#lgHa)" opacity=".95"/>
+  <path d="M51 59.6C79 52 99 19 126 14.4M104 25C120 36 136 54 156 60" stroke="url(#lgHr)" stroke-linecap="round" stroke-width="1.5"/>
+ </g>
+</defs>
+<use href="#lgHlobes"/><use href="#lgHlobes" transform="rotate(180 104 66)"/>
+<path d="M6 64Q104 57 202 64L104 67Z" fill="url(#lgHf)"/>
+<path d="M4 67Q104 62 204 67Q104 73 4 67" fill="url(#lgHa)"/>
+<path d="M0 66.5H208" stroke="url(#lgHr)" stroke-width="1.6"/>
+</svg>
+   <h1>Molecular Horizons</h1>
+  </div>
+  <div id="intakeLog" class="log" aria-live="polite"></div>
+  <div id="confirmScope" hidden></div>
+  <div id="prompts"></div>
+  <form id="intakeForm" class="composer">
+   <input type="file" id="studyFile" accept=".pdb,.ent,.cif,.mmcif" hidden>
+   <div id="attachment" hidden>
+    [[FileUp]]<div><strong id="attachName"></strong><span id="attachState" role="status"></span></div>
+    <button id="detach" type="button" class="square" aria-label="Remove file and reset prompt">[[X]]</button>
+   </div>
+   <textarea id="question" rows="2" maxlength="1000" aria-label="Describe your study" placeholder="Describe a protein or complex, or enter a structure ID…" required></textarea>
+   <div class="composeRow"><button class="square" id="attach" type="button" title="Attach a PDB or mmCIF file from this device" aria-label="Attach a PDB or mmCIF file"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20.2 11.2-8.6 8.6a6 6 0 0 1-8.5-8.5l9.5-9.4a4.1 4.1 0 0 1 5.8 5.8l-9.5 9.4a2.1 2.1 0 0 1-3-3l8.5-8.5" transform="translate(1.3 1.2) scale(.9)"/></svg></button><span class="modelChoice" title="Local guide · MinishLab Potion and a topic classifier"><svg class="spark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m11 4 1.8 5.1 5.2 2-5.2 1.8L11 18l-1.9-5.1L4 11l5.1-1.9L11 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 2v5M16.5 4.5h5M5 16v5m-2.5-2.5h5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>Browser guide</span><div class="grow"></div><button hidden type="button" id="browse" class="text">[[Search]] Find structure</button><button type="button" class="text copyGuide" title="Preview a question to paste in ChatGPT">Copy for ChatGPT</button><button type="submit" class="send" aria-label="Send study request"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none"><path d="M12 20V4m-7 7 7-7 7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </form>
+  <div class="intakeHint"><button id="discover" class="text" type="button">Help me choose</button><span id="privacyNote">Private session · Nothing leaves this browser</span>
+   <button class="text" id="restart" hidden>Start over</button>
+   <button class="text" id="returnStudio" hidden>Back to study</button>
+  </div>
+ </div></section>
+<main class="wrap" hidden>
+ <section class="maincol" aria-label="Structure viewer">
+  <section id="stage">
+   <canvas id="canvas" tabindex="0" aria-label="3D structure. Drag or use arrow keys to rotate. Pinch, scroll or press plus and minus to zoom. Select a residue in the sequence below."></canvas>
+   <div class="viewtop">
+    <div class="identity"><button type="button" id="chooseTitle" aria-controls="structurePicker" aria-haspopup="dialog" aria-expanded="false" title="Choose a structure"><span id="title"></span>[[ChevronDown]]</button><span id="subtitle"></span></div>
+    <div id="horseButtons" hidden><button class="primary" id="compute" type="button">[[Layers]] Calculate Cα trace</button></div><div id="states"><div class="segment"><button id="deoxy" aria-pressed="false">Unbound</button><button id="oxy" aria-pressed="true">Bound</button></div>
+     <button class="dark square" id="play" title="Play illustrative transition" aria-label="Play illustrative transition">[[Play]]</button></div>
+   </div>
+   <section id="emptyStage" hidden>
+    <div class="emptyIcon">[[Layers]]</div>
+    <h2>No structure supplied</h2>
+    <p>Open a predicted or observed structure, or work with reported changes alone.</p>
+    <div class="actions"><button class="primary" id="firstModel">[[Upload]] Open structure</button><button class="dark" id="firstResult">Add result</button></div>
+   </section><div class="tools">
+    <button id="plus" title="Zoom in" aria-label="Zoom in">[[Plus]]</button>
+    <button id="minus" title="Zoom out" aria-label="Zoom out">[[Minus]]</button>
+    <button id="reset" title="Reset orientation" aria-label="Reset orientation">[[RotateCcw]]</button>
+    <button id="expand" title="Expand model" aria-label="Expand model">[[Maximize]]</button>
+   </div>
+   <div id="motion" hidden role="status">Illustrative transition · No simulated dynamics</div>
+   <div id="hover"></div>
+   <div id="inspect" hidden></div>
+   <div class="viewfloor"><div id="scale"></div><div id="legend"></div></div>
+  </section>
+  <div class="viewcontrols">
+   <button class="dark" id="whole">[[Scan]] Whole</button>
+   <button class="dark" id="focus">[[Focus]]<span id="focusLabel">Binding site</span></button>
+   <div class="grow"></div><button type="button" id="returnResults" hidden class="dark">[[Layers]] Results</button>
+  </div>
+  <section id="ensembleBar" hidden aria-label="Structure ensemble">
+   <span id="ensembleLabel">Ensemble</span>
+   <div class="modelNav">
+    <button type="button" id="priorMember" aria-label="Previous conformation">‹</button>
+    <select id="memberChoice" aria-label="Conformation in this file"></select>
+    <button type="button" id="nextMember" aria-label="Next conformation">›</button>
+   </div>
+   <span id="ensembleLimit">Populations unknown</span>
+  </section>
+  <div id="confidenceRow" hidden>
+    <div class="scoreLine">
+      <button type="button" id="localColors" aria-label="Color by confidence and experimental source" aria-pressed="false"><span class="scoreSwitch"></span>Confidence</button>
+      <span id="layerStamp" hidden></span><span id="scoreValue" role="status"></span>
+    </div>
+    <div id="colorKey" hidden><div id="colorBands"></div><button class="text" id="showScored" type="button" hidden>View AlphaFold</button></div>
+    <details id="studySources" hidden><summary>Structure evidence</summary><div id="studySourcesBody"></div></details>
+  </div>
+  <section class="card sequence">
+   <div class="bar"><h2>[[Dna]] Sequence</h2>
+    <select id="chain" aria-label="Protein chain"></select><span id="resCount"></span><div class="grow"></div>
+    <form id="find"><label>[[Search]]<input id="resInput" autocomplete="off" aria-label="Find residue by number" maxlength="20" placeholder="Find residue"></label></form>
+    <button id="previous" aria-label="Previous residues">[[ChevronLeft]]</button><button id="next" aria-label="Next residues">[[ChevronRight]]</button>
+   </div>
+   <div id="strip"></div>
+   <div id="seqnote"></div>
+  <div id="editRow">
+   <div id="editStandby"><span>Select an amino acid to see available changes.</span><button class="text" id="pickFirst">Choose position</button></div>
+   <div id="editLive" hidden>
+    <div class="editLine">
+     <button class="resName" id="findPicked" title="Focus this residue">[[Crosshair]]<span id="editName"></span></button>
+     <span class="resArrow" aria-hidden="true">→</span>
+     <select id="substitution" aria-label="Change amino acid"></select>
+     <button id="loadAlpha" class="text">[[FileUp]] Load AlphaFold</button>
+    </div>
+    <div id="editStatus" role="status"></div>
+   </div>
+   <div id="swapHistory" hidden><span id="swapSummary"></span><button id="undoSwap" class="text">[[RotateCcw]] Undo</button></div>
+  </div>
+  </section>
+ </section>
+ <aside>
+  <section id="structurePicker" role="dialog" aria-label="Choose structure" class="card layers" popover="auto"><div class="bar"><h2>[[Layers]] Structures</h2><div class="grow"></div><button class="text" id="add">[[Plus]] Add overlay</button><button type="button" class="square" id="closePicker" aria-label="Close structures">[[X]]</button></div><div class="dbActions"><button type="button" hidden class="text" id="findMore">[[Search]] Find structure</button><button type="button" hidden class="text" id="otherMatches">[[Layers]] More results</button></div>
+   <div class="referenceChoose"><label for="system">Protein</label><select id="system" aria-label="Reference system"><option value="histone">Human histone H3</option><option value="horse">Horse myoglobin · folding</option><option value="whale">Whale myoglobin · O₂</option><option value="a2a">Human A2A · caffeine</option><option value="camHuman">Human calmodulin · Ca²⁺</option><option value="camCow">Bovine calmodulin · Ca²⁺</option><option value="insulin">Human insulin</option><option value="ubq">Human ubiquitin</option><option value="variant" disabled hidden>Whale variant · 1MOB</option><option value="loaded" disabled hidden>Saved result</option><option value="public" disabled hidden>Public structure</option><option value="file" disabled hidden>My files</option></select></div><div class="swapTools"><button id="changeLigand" class="text" type="button">[[Focus]] Change ligand</button><button type="button" id="dockNow" class="text">[[FileUp]] Vina result</button></div>
+ <div id="dockControls" hidden><label>Pose<select id="poseNumber"></select></label><button class="text" id="poseZoom">[[Crosshair]] Binding site</button></div>
+ <div id="modelSwapBack" hidden><span></span><button id="returnModel" class="text">[[RotateCcw]] Return</button></div><div id="preference" hidden aria-live="polite"></div><div id="models"></div><div id="mix" hidden><label>Overlay opacity<input type="range" id="blend" min="10" max="100" value="56" step="1"><output id="level">56%</output></label></div>
+  </section>
+  <section class="card effects">
+   <div class="bar"><h2>[[ChartNoAxesCombined]] Condition effects</h2><div class="grow"></div><button type="button" class="text" id="importToggle" aria-controls="imports" aria-expanded="false">Import [[ChevronDown]]</button></div>
+   <div id="imports" hidden><button type="button" class="text" id="loadCondition">[[FileUp]] Structure file</button><button type="button" class="text" id="addResult">[[Plus]] Paired result</button></div>
+   <div id="foldResults" hidden>
+ <div id="foldmode" role="group" aria-label="Folding experiment">
+  <button data-mode="thermal" aria-pressed="true">Heat &amp; solvent</button>
+  <button data-mode="chemical" aria-pressed="false">pH &amp; crowding</button>
+ </div>
+ <div id="lab">
+  <div class="pair"><b id="variable">Temperature</b><output id="labValue" for="labSlider"></output></div>
+  <input id="labSlider" type="range" min="20" max="100" step=".01" value="70" aria-label="Temperature in degrees Celsius">
+  <div class="axis"><span id="labStart"></span><button id="midpoint" type="button" title="Use the midpoint from this study"></button><span id="labEnd"></span></div>
+  <div class="fieldgrid" id="axes">
+   <label><span id="labelOne"></span><select id="varOne"></select></label>
+   <label><span id="labelTwo"></span><select id="varTwo"></select></label>
+  </div>
+  <div id="labResponse">
+   <div class="pair"><span>Native-like signal <small class="fixedRate" title="No independent condition accuracy test">Unrated</small></span><strong id="native"></strong></div>
+   <div id="plot"></div>
+   <div class="curveKey"><i></i>Current <i></i>Baseline</div>
+   <p id="delta" aria-live="polite"></p>
+  </div>
+  <div class="pinrow"><span id="baseline"></span><button class="text" id="pin">Set baseline</button><button class="text" id="revert" aria-label="Restore starting comparison" title="Restore starting comparison">[[RotateCcw]]</button></div>
+  <div id="warning50"></div>
+  <div class="sourceLine"><span class="tag warm">Proxy</span><span id="readout"></span><a id="study50" href="#" target="_blank" rel="noreferrer noopener"></a></div>
+  <details id="science50"><summary>Evidence &amp; sensitivity</summary><div id="paper50"></div></details>
+  <p class="fixed">Estimates use published solution fits. The 3D model stays fixed.</p>
+ </div>
+</div><div id="oxygen">
+    <div class="effectBody">
+     <label class="chooseStudy">Assay <select id="assayChoice" aria-label="Oxygen study"><option value="oxy">pH 7 · 2018</option><option value="alt">pH 8 · 1985</option></select></label>
+     <div class="pair"><b>Oxygen pressure</b><output id="pressureValue"></output></div>
+     <input type="range" min="0" max="3" step="0.01" value="1.04" id="pressure" aria-label="Oxygen partial pressure in mmHg">
+     <div class="axis"><span>0</span><button id="half" title="Set pressure to the measured half-saturation point">P₅₀ · 0.52</button><span>3 mmHg</span></div>
+     <div class="estimate"><div class="pair"><span>O₂ saturation <small class="fixedRate" title="No independent condition accuracy test">Unrated</small></span><strong id="frac"></strong></div>
+      <div id="assaysettings">Reference assay only · 25 °C · pH 7.0</div><div class="track"><div id="fill"></div></div><div id="direction"></div></div>
+     <div class="sourceLine"><span class="tag teal">Function</span> <span>One-site estimate</span> <span>·</span> <a id="assayLink" href="https://www.nature.com/articles/s41598-018-34984-6.pdf#page=7" target="_blank" rel="noreferrer noopener">Isogai et al. ↗</a></div>
+     <details id="assay"><summary>Measurement &amp; limits</summary>
+      <p id="assayText"></p><p id="assayFormula"></p>
+     </details>
+    </div>
+   </div>
+   <details hidden id="trust58"><summary id="supportLabel"></summary><div id="supportDetail"></div></details>
+   <div id="pairs" aria-live="polite"></div>
+   <div class="joint"><details id="conditions" open><summary>Study settings</summary>
+     <div class="pair" id="contextLine"><span id="contextTag"></span><button class="text" type="button" hidden id="restoreSettings">Reset</button></div>
+     <div id="measuredSettings" hidden>
+      <div class="measureHead"><label for="measuredChoice">Measured settings</label><button type="button" id="customFields" class="text" aria-controls="settingInputs">Custom</button></div>
+      <select id="measuredChoice"></select>
+     </div>
+     <div class="fieldgrid" id="settingInputs">
+      <label>Temperature (°C)<input type="number" step="any" placeholder="Unknown" id="temp" value="25"></label>
+      <label>pH<input type="number" step="any" placeholder="Unknown" id="ph" value="7.0"></label>
+      <label class="span">Medium or compartment<input type="text" maxlength="90" id="medium" placeholder="Unknown"></label>
+     </div>
+     <button type="button" class="primary" id="applyConditions">Confirm</button>
+     <section id="conditionOutcome" hidden>
+      <div id="conditionNotice" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div id="conditionNav" class="modelNav" hidden>
+       <button type="button" id="priorChoice" aria-label="Previous matching structure">‹</button>
+       <select id="conditionChoice" aria-label="Structures for these settings"></select>
+       <button type="button" id="nextChoice" aria-label="Next matching structure">›</button>
+      </div>
+      <div id="conditionDetail"></div>
+      <button type="button" class="text" id="checkFurther" hidden>Check more records</button>
+      <button type="button" id="conditionBack" class="text" hidden>[[RotateCcw]] Original structure</button>
+     </section>
+     <div id="recordContext" hidden></div><div id="limited" aria-live="polite"></div><div id="bohr" hidden></div>
+    </details><div id="unsupported" hidden></div>
+     <div id="findEffects" hidden><button type="button" id="conditionMatches" class="text">[[Search]] Find measured settings</button><div id="conditionRows" aria-live="polite"></div></div>
+     <div id="modelViews" hidden></div>
+   </div>
+  </section>
+ </aside>
+</main>
+<footer class="wrap" hidden><button id="startAgain" class="text">[[Plus]] New study</button><span>[[HardDrive]] Files stay in this browser</span><button id="restore" class="text" hidden>[[RotateCcw]] Restore myoglobin</button></footer>
+<section id="chatPanel" hidden aria-label="Horizons assistant">
+ <div class="chatHead"><svg class="spark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m11 4 1.8 5.1 5.2 2-5.2 1.8L11 18l-1.9-5.1L4 11l5.1-1.9L11 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 2v5M16.5 4.5h5M5 16v5m-2.5-2.5h5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg><strong>Horizons assistant</strong><div class="grow"></div><button type="button" id="newStudy" class="text">New study</button><button type="button" class="square" id="hideChat" aria-label="Minimize assistant">[[X]]</button></div>
+ <div id="chatContext"></div>
+ <div id="focusBand"><span id="goalTag"></span><button class="text" type="button" id="editGoal" aria-controls="goalOptions" aria-expanded="false">Change goal</button></div>
+ <div id="chatLog" class="log" role="log" aria-live="polite"></div>
+ <div id="goalOptions" hidden class="chips"></div>
+ <div id="chatChips" class="chips"><button>My goal</button><button>What’s missing?</button><button>How reliable is it?</button><button>Go deeper</button></div>
+ <form id="chatForm" class="composer">
+  <textarea id="chatText" aria-label="Ask about this study" maxlength="1000" rows="2" placeholder="Ask about this evidence…" required></textarea>
+  <div class="composeRow"><span class="modelChoice" title="Local guide · MinishLab Potion and a topic classifier"><svg class="spark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m11 4 1.8 5.1 5.2 2-5.2 1.8L11 18l-1.9-5.1L4 11l5.1-1.9L11 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 2v5M16.5 4.5h5M5 16v5m-2.5-2.5h5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>Browser guide</span><div class="grow"></div><button type="button" class="text copyGuide" title="Preview a question to paste in ChatGPT">Copy for ChatGPT</button><button class="send" aria-label="Send question"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none"><path d="M12 20V4m-7 7 7-7 7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+ </form>
+ <p id="chatFoot"></p>
+</section>
+
+<dialog id="shareGuide">
+ <div class="bar"><h2>Copy a question</h2><div class="grow"></div><button type="button" class="close" aria-label="Close">[[X]]</button></div>
+ <p>Review and edit the text before copying it. Pasting it into ChatGPT is a separate step. No file or chat history is included.</p>
+ <label for="reviewGuide">Text to copy</label>
+ <textarea id="reviewGuide" rows="10" maxlength="2200"></textarea>
+ <div id="copyNote" role="status"></div>
+ <div class="actions"><button type="button" class="plain close">Back</button><button type="button" id="copyQuestion" class="primary">Copy question</button></div>
+</dialog>
+<dialog id="alphaFiles"><form id="afForm">
+ <div class="bar"><h2>Load AlphaFold result</h2><div class="grow"></div><button type="button" class="close" aria-label="Close">[[X]]</button></div>
+ <b id="alphaFor"></b>
+ <p>Choose the prediction for this change. Chain IDs, numbering and the other represented amino acids must match the current structure.</p>
+ <label class="drop">[[FileUp]]<strong id="alphaName">Select PDB or mmCIF</strong>
+ <input id="alphaInput" type="file" required accept=".pdb,.ent,.cif,.mmcif"><span>Local file · First model · Up to 12 MB</span></label>
+ <label>AlphaFold source or run ID<input id="alphaSource" maxlength="100" required placeholder="Record ID or run label"></label>
+ <label class="tick"><input id="alphaScores" type="checkbox"><span>This unmodified prediction stores its own pLDDT (0–100) in the Cα B-factor column.</span></label>
+ <label class="tick"><input id="isAlpha" type="checkbox" required><span>This is an AlphaFold output for the intended sequence and construct.</span></label>
+ <div id="afError" role="alert" class="error"></div>
+ <button class="primary submit" type="submit">Check and load</button>
+</form></dialog>
+<dialog id="ligands">
+ <div class="bar"><h2>Change ligand</h2><div class="grow"></div><button type="button" class="close" aria-label="Close">[[X]]</button></div>
+ <form id="ligandForm">
+  <label for="ligandQuery">Which ligand would you like to see?</label><div class="ligandSearch"><input id="ligandQuery" maxlength="120" placeholder="Name, code or a short request"><button type="submit" class="primary">Find</button></div>
+  <div id="ligandMatches"></div>
+ </form>
+ <div class="poseLink">
+  <button class="text" type="button" id="addDock">[[FileUp]] Open AutoDock Vina result</button>
+  <button class="text" type="button" id="addComplex">[[FileUp]] Open a different complex</button>
+ </div>
+</dialog>
+<dialog id="dockFiles"><form id="dockForm">
+ <div class="bar"><h2>AutoDock Vina</h2><div class="grow"></div><button type="button" class="close" aria-label="Close">[[X]]</button></div>
+ <p>View a saved prediction locally. Choose a complete complex or the two files from the same run.</p>
+ <label>Result format<select id="poseType"><option value="pair">Receptor and ligand pose</option><option value="full">Complete predicted complex</option></select></label>
+ <label class="drop">[[FileUp]]<strong id="recName">Choose receptor</strong>
+ <input id="recFile" type="file" required accept=".pdbqt,.pdb,.ent,.cif,.mmcif"><span id="recHint">PDBQT, PDB or mmCIF · Up to 12 MB</span></label>
+ <label class="drop" id="ligFileBox">[[FileUp]]<strong id="ligName">Choose Vina pose</strong>
+ <input id="ligFile" type="file" required accept=".pdbqt,.pdb,.ent,.cif,.mmcif"><span>Ligand coordinates · Up to 12 MB</span></label>
+ <div class="fieldgrid">
+ <label>Ligand name<input id="dockLabel" maxlength="50" required placeholder="Name on the result"></label>
+ <label>Source or run ID<input id="dockSource" maxlength="85" required placeholder="Run label"></label>
+ </div>
+ <label id="complexCodeBox" hidden>Ligand residue code<input id="complexCode" maxlength="10" placeholder="As it appears in the file"></label>
+ <label class="tick"><input id="dockCheck" required type="checkbox"><span id="dockStatement">The receptor and ligand are from one run, in the same coordinate frame, with no duplicate ligand.</span></label>
+ <div id="dockError" role="alert" class="error"></div>
+ <button class="primary submit" type="submit">Show prediction</button>
+</form></dialog>
+<dialog id="files"><form id="importForm">
+ <div class="bar"><h2 id="openTitle">Open a structure</h2><div class="grow"></div><button class="close" type="button" aria-label="Close">[[X]]</button></div>
+ <p id="fileLead">Files stay on this device. Reloading clears the session.</p>
+ <label>Overlay type<select id="role">
+   <option value="tool">Add a tool prediction</option>
+   <option value="experimental">Add an experimental structure</option>
+   <option value="variant">Add a precomputed variant</option>
+ </select></label>
+ <div id="coordFields">
+ <label class="drop">[[FileUp]]<strong id="filetip">Select a PDB or mmCIF</strong>
+  <input type="file" id="file" accept=".pdb,.ent,.cif,.mmcif" required>
+  <span id="fileinfo">PDB or mmCIF · up to 12 MB</span>
+ </label>
+ <div class="fieldgrid">
+  <label><span id="toolLabel">Name or software</span><input id="tool" list="toolList" placeholder="e.g. AlphaFold" maxlength="55"></label>
+  <label>Source or version<input id="source" placeholder="Run ID or citation" maxlength="95"></label>
+  <label class="span">Sample and conditions, if known<input id="notes" placeholder="Ligand, medium, pH, temperature…" maxlength="120"></label>
+ </div>
+ <label id="scoreField" class="tick"><input id="scoreB" type="checkbox"><span>This unmodified prediction stores its own pLDDT (0–100) in the Cα B-factor column.</span></label>
+ <p id="toolHint" class="assist"></p>
+ <div id="fitFields">
+  <div class="fieldgrid">
+   <label>Reference chain<select id="rc"></select></label>
+   <label>File chain<select id="mc"></select></label>
+  </div>
+  <label>Residue offset<input type="number" step="1" min="-99999" max="99999" id="offset" value="0"></label>
+  <p>File number = reference number + offset. Match Cα atoms by residue number and insertion code. Automatic mode pairs identical chain IDs or two single chains. Check the correspondence before interpreting a fit.</p>
+ </div>
+ <div id="matchFields" hidden>
+   <label>Matches a prediction?<select id="matches"></select></label>
+   <label class="tick" hidden id="confirmFields"><input id="confirmMatch" type="checkbox"><span>I checked the same construct, ligand state, preparation and environmental settings against this source.</span></label>
+ </div>
+ </div>
+ <p id="intent"></p><div id="fileError" class="error" role="alert"></div>
+ <button class="primary submit" id="import" type="submit">Open structure</button>
+</form></dialog>
+<dialog id="results"><form id="pairForm">
+ <div class="bar"><h2 id="pairTitle">Add a condition result</h2><div class="grow"></div><button class="close" type="button" aria-label="Close">[[X]]</button></div>
+ <p id="pairLead">Compare two settings for one protein. Keep the other conditions fixed.</p>
+ <label>Compare<select id="pairMode"><option value="values">Two reported values</option><option value="shapes">Two structure files</option></select></label>
+ <div id="matchInfo" hidden></div>
+ <div class="fieldgrid">
+  <label>Tool or assay<input name="tool" list="toolList" required placeholder="e.g. PROPKA" maxlength="65"></label>
+  <label>Source<input name="source" required placeholder="Run ID or citation" maxlength="100"></label>
+  <label>Evidence<select name="kind" id="pairKind"><option>Predicted</option><option>Measured</option></select></label>
+  <label>Describes<select name="category" id="pairCategory"><option>Proxy</option><option>Shape</option><option>Function</option></select></label>
+  <div id="runHint" class="span assist" hidden></div>
+  <label class="span">Sample and fixed settings<input name="setup" maxlength="135" placeholder="Construct, ligand, medium, temperature…"></label>
+  <label class="span">Condition &amp; units<input name="condition" required placeholder="e.g. Temperature (°C)" maxlength="70"></label>
+  <label>From<input name="a" required type="number" step="any"></label><label>To<input name="b" required type="number" step="any"></label>
+  </div>
+ <div id="shapePair" hidden>
+  <label>Structure before<select id="shapeA"></select></label>
+  <label>Structure after<select id="shapeB"></select></label>
+  <p id="shapeHelp"></p>
+ </div>
+ <div id="reported" class="fieldgrid">
+  <label>Quantity<input name="metric" required placeholder="e.g. Charge" maxlength="55"></label><label>Units<input name="unit" required placeholder="e.g. e or unitless" maxlength="25"></label>
+  <label>Value before<input name="before" required type="number" step="any"></label><label>Value after<input name="after" required type="number" step="any"></label>
+  </div>
+ <label id="afterField" hidden>Show this structure at the second setting<select id="afterModel"></select></label>
+ <label>Main limitation<input name="limit" required maxlength="150" placeholder="e.g. One construct in solution"></label>
+ <label class="tick" id="confirmPair" hidden><input id="pairCheck" type="checkbox"><span id="pairCheckText"></span></label>
+ <div id="pairError" class="error" role="alert"></div><button class="primary submit">Add result</button>
+</form></dialog>
+<datalist id="toolList"><option value="AlphaFold"><option value="ESMFold"><option value="OpenMM"><option value="BioEmu"><option value="Rosetta"><option value="PROPKA"><option value="APBS"><option value="VCell"></datalist>
+<dialog id="validation"><form id="benchForm">
+ <div class="bar"><h2>Check reliability</h2><div class="grow"></div><button class="close" type="button" aria-label="Close">[[X]]</button></div>
+ <strong id="benchTitle"></strong>
+ <p id="benchScope"></p>
+ <div id="benchPreview" aria-live="polite"></div>
+ <p>Use independent held-out cases for this version, outcome and setting range. Enter how often the result met a defined test. Skip this if comparable evidence is missing.</p>
+ <label>What counted as correct?<input name="criterion" maxlength="140" placeholder="Specify the quantity and tolerance" required></label>
+ <label>Population and conditions tested<input name="scope" maxlength="155" placeholder="Constructs, pH range, solvent, assay…" required></label>
+ <div class="fieldgrid"><label>Correct cases<input required name="success" type="number" inputmode="numeric" min="0" max="100000000" step="1"></label><label>Total cases<input required name="total" type="number" inputmode="numeric" min="1" max="100000000" step="1"></label></div>
+ <label>Benchmark source<input name="study" maxlength="155" required placeholder="Paper, table or validation report"></label>
+ <label class="tick"><input id="benchCheck" type="checkbox" required><span>I checked the tool version, test definition, comparable conditions and independence of the held-out cases.</span></label>
+ <div id="benchError" class="error" role="alert"></div>
+ <div class="actions"><button id="forgetBench" class="text" type="button">Remove rating</button><button class="primary" type="submit">Save benchmark</button></div>
+</form></dialog>
+<dialog id="help">
+ <div class="bar"><h2>Using Molecular Horizons</h2><div class="grow"></div><button class="close" aria-label="Close">[[X]]</button></div>
+ <h3>Published structures</h3><p>Try human A2A with caffeine, calcium-bound human or bovine calmodulin, human insulin or ubiquitin. Select the model title to switch structures. Use the paperclip in the prompt to attach a local PDB or mmCIF file.</p>
+  <h3>Change an amino acid</h3><p>Ask for “Human histone H3.1” and open the reviewed structure. In Sequence, choose Serine at 97 to see H3.2. Select Cysteine to switch back. Papers call this position 96 in the mature protein. The source files include the first methionine.</p>
+ <p>Select any represented protein chain and residue. The menu checks available AlphaFold files. Unavailable choices leave the original in view. Load AlphaFold checks a saved matching prediction. The guide can also find a residue when you type a request such as “Show C97S”.</p>
+ <h3>Change a ligand</h3><p>In sperm whale myoglobin, ask “Switch the ligand to imidazole”. Choose a matching structure in the confirmation window. For a saved prediction, choose Vina result and bring the receptor plus pose or a complete complex. Choose a pose number if several are present. The coordinates come directly from those files.</p>
+ <h3>Study with the assistant</h3>
+ <p>Describe a study first. Verify the source organism, molecular state and setting on the review card before opening the studio. Use Ask Horizons to inspect the current selection, check reliability or find missing measurements.</p>
+ <p>Local guide uses a small language embedding model (MinishLab potion-base-8M), a trained topic classifier and rules for the selected study. It matches wording to supported help topics and reads results in this session. Ask “In plain English?” or “What about the other one?” to follow up. The browser guide uses prepared explanations and can ask you to clarify. It can misunderstand a question. Use My goal or Change goal to redirect it. The guide has no external chat service or per-message fees. It cannot search for papers, run a new fold or dock a ligand.</p>
+ <h3>Start with any available evidence</h3>
+ <p>Tell Horizons how you want to begin. Try “Start with an AlphaFold prediction for human transferrin” or “Start an empty study for myoglobin”. For your own coordinates, use the paperclip or drop one PDB or mmCIF into the prompt. You can include the software, source, pH and temperature in your message. To view confidence from an unmodified prediction, ask to use its pLDDT. A sequence alone cannot be displayed in 3D here.</p>
+ <p>Use View to switch models and the eye to overlay them. Sequence and ligand selection follow the first visible structure. Teal marks experimental structures. Resolution describes the data for the whole structure. Prediction colors use local pLDDT where available. Gray means unscored.</p>
+ <h3>Read reliability before switching</h3>
+ <p>Unrated means no comparable accuracy benchmark is attached. Select that label to enter the number of independent tests that met a stated criterion and their source. A percentage reports historical performance in those tests. It is not the probability this particular answer is correct.</p>
+ <p>Structure ratings cover a supplied shape. A separate response rating covers a change between settings. No rating transfers between them. Experimental observations retain their stated limits.</p>
+ <h3>Compare environmental settings</h3>
+ <p>Choose a measured setting and press Confirm. For other values, choose Custom. If a prediction is available, review the source and press Continue to see it. Otherwise the structure stays in place. Arrows switch between available models. Their order and any local pLDDT scores do not describe how often each state occurs.</p>
+ <p>Import → Paired result compares two values from one run or computes compactness from two supplied structures. A paired result needs two conditions with everything else held fixed. Choose a tool or assay, give the source and note limitations. A single shape supplies no condition response.</p>
+ <p>Use Compare same settings to add a comparable source to an existing result. Confirm the construct, assay, units and conditions. A matched measurement leads the comparison. You can still open each source. If you have several related studies, keep their results separate whenever matching is uncertain.</p>
+ <h3>View one complex</h3>
+ <p>Drag to rotate, shift-drag to pan, pinch or scroll to zoom. Select a residue in 3D or in the sequence. Use the chain menu to explore each protein. Keyboard users can focus the model and use the arrow keys, +, − and Home.</p>
+ <h3>Calculate a comparative backbone</h3><p>For horse myoglobin, Calculate Cα trace builds a simplified backbone from the mature horse sequence and two experimental homologs. Tap the calculation in Structures to check the local errors against the separate horse crystal. Only this fixed protein can be calculated. The camera and overlays contain no simulated changes in shape.</p>
+ <h3>Compare existing structures</h3>
+ <p>Opening a new local study clears overlays and results after confirmation. Add overlay keeps the reference. Use the eye to show or hide each layer. Expand the layer to see its source, coverage and limits. The reference can be hidden while an overlay is visible.</p>
+ <p>For a separate measured or predicted variant, Add overlay preserves the original and highlights differences. Changing the sequence display requires a matching AlphaFold structure. No external folding or docking program runs.</p>
+ <h3>Read the evidence</h3>
+ <p>Bound and unbound are X-ray snapshots. The short animation interpolates their shared coordinates and sketches oxygen arrival or departure. The path and timing are illustrative. Turning on reduced motion in your system skips the transition.</p>
+ <p>The horse experiments estimate native-like optical signals using separate, published solution fits. Pin a baseline to compare settings in one study. No evidence here connects a solution percentage to a specific 3D structure. Choose the whale reference for the independent oxygen assay. External folding programs are not run.</p>
+ <details id="device"><summary>Check this device</summary><p>Try rotating the model with one finger, pinching to zoom, tapping a residue and changing the slider. Reopen this guide to check which gestures the browser received. No data leaves the device.</p><div id="deviceReport"></div></details>
+ <details><summary>Rendering, privacy &amp; credits</summary>
+  <p>For a structure ensemble, the first member opens initially. Use the conformation menu under the viewer to inspect the others. The built-in example omits sulfate. Water and hydrogen are hidden except the iron-bound water in 1A6K. For alternate atoms, blank positions take precedence over A, then the first other location. The cartoon follows Cα atoms. Ligand sticks illustrate proximity within a residue. Selected atoms and variant markers can be drawn through the ribbon.</p>
+  <p>No network access is required. Source links open external sites only if clicked. Session data stays in memory. Reloading discards it.</p>
+  <p>RCSB PDB / wwPDB 1A6M, 1A6N, 1MOB, 1YMB, 1MYG, 1U7R and 1A6K (CC0). Mature sequence from <a href="https://www.uniprot.org/uniprotkb/P68082/entry" target="_blank" rel="noopener noreferrer">UniProt P68082</a>, P68431 and Q71DI3, UniProt Consortium, CC BY 4.0. AlphaFold DB AF-P02185-F1, AF-P68431-F1 and AF-Q71DI3-F1 v6, Google DeepMind &amp; EMBL-EBI, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer noopener" target="_blank">CC BY 4.0</a>. Coordinates are filtered for display and rigidly aligned. The local language model is quantized for this viewer. MinishLab and the package author provide it under the MIT license. Inter is licensed under OFL 1.1 and Lucide icons under ISC and MIT.</p>
+ </details>
+</dialog>
+<dialog id="predictionNotice" aria-labelledby="noticeTitle" aria-describedby="noticeText noticeConfidence">
+ <div class="bar"><h2 id="noticeTitle">Show a predicted conformation?</h2></div>
+ <div class="noticeBody">
+  <b id="noticeTarget"></b>
+  <p id="noticeText"></p>
+  <p id="noticeConfidence"></p>
+ </div>
+ <div class="noticeButtons"><button type="button" id="stayMeasured" autofocus>Cancel</button><button type="button" class="primary" id="continuePrediction">Continue</button></div>
+</dialog>
+<dialog id="replace"><div class="bar"><h2>Switch proteins?</h2></div><p>This clears this session’s overlays and paired results. Your files on disk stay unchanged.</p><div class="actions"><button class="plain close" id="cancel">Cancel</button><button class="primary" id="confirm">Replace</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

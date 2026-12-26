@@ -1,0 +1,16 @@
+{
+  "examples": {
+    "explore": "help me decide what to look at|give me ideas for questions|I am new to this where do I start|suggest a starting point|help me choose a topic|what else can we investigate|I feel stuck|what would be a useful thing to test|walk me through my options|I have no idea what to study|what is possible here|show me a good next step",
+    "focus": "can we get back on track|what is our research goal|return to the question I started with|what was my initial aim|summarize our objective|what are we working on|what is this study about|what is my main question|what did I want to find out|take me back to my topic|help me stay focused",
+    "shape": "identify this region of the protein|tell me about the part I selected|what is the shape of this molecule|I clicked a section of the chain|how is it folded|explain the cartoon and ribbon|what am I looking at",
+    "tools": "which software produced this output|tell me which prediction method you used|did you run the analysis on my device|what does an indirect metric measure",
+    "conditions": "does heating or cooling change the outcome|what is the influence of pH and acidity|what about in a living cell|how do ions influence it|difference between two solvents|if several parameters vary at once|compare a sample in a salt solution",
+    "trust": "how credible is the prediction|is the estimate dependable|what is the margin of error|are we sure the answer is right|what is the chance the forecast is wrong",
+    "evidence": "is there a relevant paper|what do you base that on|show supporting research|who collected the results|can I see where this measurement originated|what proof is available",
+    "limits": "what did the study leave out|identify the weak points|what remains unproven|what does the result fail to demonstrate|where are the largest knowledge gaps|what are the uncertainties we haven't addressed",
+    "compare": "are the results consistent with each other|does one agree more closely|contradiction between simulation and experiment|are they equivalent|how do the outputs line up",
+    "binding": "why does the ligand attach|how strong is the attraction|what percent of sites are occupied|will this stay bound|how does the animated molecule move",
+    "use": "show me the main controls|can I open something from my computer|how can I restart this session|where is the button to add another model|how can I rotate or zoom",
+    "other": "help me buy concert tickets|how is the weather today|tell me about sports|can you plan my travel|create an essay for school|what are the stock prices|what is the capital of France|write fiction|make up a song|recommend a movie|how much money do I need|find hotels and restaurants|time and date for today|let us discuss politics|who won the match|do you have a recipe"
+  }
+}

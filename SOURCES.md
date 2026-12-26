@@ -1,0 +1,49 @@
+# Data and licenses
+
+The viewer license does not apply to the coordinate files, sequence records, published assay data, and vendored assets below. Sections describing hosted services are for provenance; those services are not included in this source export.
+
+- PDB coordinates from the wwPDB via RCSB under [CC0](https://www.rcsb.org/pages/policies). Original records with the `inputs--` prefix came from https://files.rcsb.org/download/ with the included file names.
+- AF-P02185.pdb was obtained from https://alphafold.ebi.ac.uk/files/AF-P02185-F1-model_v6.pdb and is shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit to Google DeepMind and EMBL-EBI. The displayed copy is filtered and rigidly transformed.
+- Font and icon credits are in vendor--inter.txt and vendor--lucide.txt. The display uses a custom CPU rasterizer. There is no external rendering service.
+- The mature P68082 sequence is derived from [UniProt](https://rest.uniprot.org/uniprotkb/P68082.fasta), UniProt Consortium, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Initiator methionine is omitted for comparison. Assay parameters transcribed from the two cited CC BY articles were organized and converted to the displayed curves for this preview.
+
+- Human histones [P68431](https://alphafold.ebi.ac.uk/entry/P68431) and [Q71DI3](https://alphafold.ebi.ac.uk/entry/Q71DI3) use AlphaFold DB v6 and matching UniProt sequences, CC BY 4.0. Credit Google DeepMind, EMBL-EBI and the UniProt Consortium. Studio uses a filtered display and rigid comparisons. The two reference sequences differ at 97, or 96 with the initiator removed.
+- [1U7R](https://www.rcsb.org/structure/1U7R) and [1A6K](https://www.rcsb.org/structure/1A6K) provide the observed imidazole and water complexes. The O₂ crystal is [1A6M](https://www.rcsb.org/structure/1A6M).
+- The in-browser language representation is a per-token int8 conversion of MinishLab potion-base-8M, sourced from counterparts-model-potion 0.1.0. See vendor--potion.txt. The launcher and conversion script are not part of this viewer export.
+
+## Additional X-ray references
+
+Public coordinate records from files.rcsb.org/download/ include 5MZP and 3RFM (human A2A with caffeine), 1CLL and 1PRW (human and bovine calcium-bound calmodulin), 1MSO (T6 insulin asymmetric unit), and 1UBQ (human ubiquitin). The viewer retains protein positions and the indicated ligand or ions, without the crystallization solvent, other lipids or additives. Both 5MZP views use protein alternate A. Only the caffeine placement changes between alternates A and B. The BRIL fusion in the experimental construct remains in place. The study references and checked DOIs are in studies.js and qa--verified-records.json.
+
+## Automatic source retrieval
+
+For a reviewed study, the private Site can retrieve an original coordinate file from [RCSB PDB](https://files.rcsb.org/download/) or [AlphaFold DB](https://alphafold.ebi.ac.uk/) after Cloudflare consent. The authenticated server accepts only the public identifiers pinned in public-sha.json. It checks the entire original file by SHA-256. The browser verifies its display rows against the reviewed record before opening or offering a download. Changes or unavailable hosts leave the reviewed display copy in place. A deposited asymmetric unit may differ from the biological assembly.
+
+- [1AO6](https://www.rcsb.org/structure/1AO6) · Human serum albumin, Human · uncomplexed. 2.50 Å X-ray. Two chains in the crystal asymmetric unit. Each is annotated as a monomer. [Paper](https://pubmed.ncbi.nlm.nih.gov/10388840/)
+- [4F5S](https://www.rcsb.org/structure/4F5S) · Bovine serum albumin, Bovine · crystal. 2.47 Å X-ray. Two crystal copies of bovine serum albumin. The crystallization additive is omitted from the view. [Paper](https://pubmed.ncbi.nlm.nih.gov/22993082/)
+- [1HHO](https://www.rcsb.org/structure/1HHO) · Human oxyhemoglobin, Human · oxygen-bound. 2.10 Å X-ray. One oxygenated alpha and beta pair in the asymmetric unit. The viewer does not build the tetramer. [Paper](https://pubmed.ncbi.nlm.nih.gov/6644819/)
+- [2HHB](https://www.rcsb.org/structure/2HHB) · Human deoxyhemoglobin, Human · deoxygenated. 1.74 Å X-ray. Two alpha and two beta chains with heme and no bound oxygen. [Paper](https://pubmed.ncbi.nlm.nih.gov/6726807/)
+- [2CBA](https://www.rcsb.org/structure/2CBA) · Human carbonic anhydrase II, Human · zinc-bound. 1.54 Å X-ray. This crystal contains zinc. Waters are omitted in the displayed structure. [Paper](https://pubmed.ncbi.nlm.nih.gov/1433293/)
+- [1HRC](https://www.rcsb.org/structure/1HRC) · Horse cytochrome c, Equine heart · heme c. 1.90 Å X-ray. The isolated chain contains heme c. No redox response is measured here. [Paper](https://pubmed.ncbi.nlm.nih.gov/2166170/)
+- [1BEB](https://www.rcsb.org/structure/1BEB) · Bovine beta-lactoglobulin, Bovine · lattice X. 1.80 Å X-ray. The deposited unit contains two protein chains. This alone cannot establish the solution assembly. [Paper](https://pubmed.ncbi.nlm.nih.gov/9115437/)
+- [1EMA](https://www.rcsb.org/structure/1EMA) · Green fluorescent protein, Aequorea victoria · modified GFP. 1.90 Å X-ray. The crystal contains a modified GFP construct with a mature chromophore. It is not a wild-type measurement. [Paper](https://pubmed.ncbi.nlm.nih.gov/8703075/)
+- [1LYZ](https://www.rcsb.org/structure/1LYZ) · Hen egg-white lysozyme, Chicken · isolated chain. 2.00 Å X-ray. The crystal shows a single lysozyme chain. No substrate is modeled here. [Paper](https://pubmed.ncbi.nlm.nih.gov/4856347/)
+
+
+### Public records in Molecular Horizons
+Name search uses UniProtKB and RCSB Search. The record page checks the AlphaFold DB API, PDBe 3D-Beacons, and UniProt. 3D-Beacons can supply a verified AlphaFold ID and version when the index is unavailable. Direct version fallback is offered only after a successful download and entry identity check. The route reads fixed repository endpoints for PDB (RCSB or PDBe), AlphaFold DB, SWISS-MODEL and AlphaFill. Other supported index results link out. Source credits and method labels follow each file. Active links and availability depend on those archives. Public files are retrieved on demand. User-imported files remain in the browser.
+The fields for the reviewed crystals are compiled from RCSB entry metadata for the IDs in archivePreparation (exptl_crystal_grow, diffrn, cross-references) and PDB 5MZP REMARK 280. Growth pH and temperature are distinct from data collection. The temperature conversion subtracts 273.15 from K, without adding precision to the underlying observation.
+The teaching crystal series uses DOI 10.1016/j.bpc.2023.107027 (PMID 37172417) and the wwPDB PDB files for 8D75, 8D77, 8D7A, 8D7B, 8D7C, 8D7D, 8D7J, 8D7L, 8D7Q, 8D7S, 8D8A, 8D8B, 8D8C, 8D8D, 8D8E, 8D8F, 8D8G, 8D8H. 8D77 is a duplicate of the Cα trace in 8D75. Use 129 matched Cα atoms with blank/A alternate, equal masses, and sqrt(mean squared distance from the centroid) in Å. Display the median per temperature and linearly interpolate that statistic between adjacent measured temperatures. No interpolation of atom positions, transfer to other crystal series, or assignment of state fractions. One study, no independently calibrated error.
+
+### Other conformations and linked sample conditions
+
+The public viewer also queries the [Protein Ensemble Database](https://proteinensemble.org/) for credited [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) sample models, [BMRB](https://bmrb.io/) for linked NMR records and [EMDB](https://www.ebi.ac.uk/emdb/) for linked map preparation data. See [eligibility criteria, primary sources and verification limits](research--ensemble-sources.md). Only public identifiers are used for these requests.
+
+### Experimental quality and related conformations
+
+The teal mark identifies experimental provenance. It makes no statement about positional accuracy at individual residues. Only applicable, unmodified prediction outputs carry their own pLDDT. The resolution is a description of the dataset. A declared local file source remains a user label.
+
+* The [wwPDB validation service](https://www.wwpdb.org/validation/validation-reports) supplies deposited and DCC-recalculated R-free, clashscore and the percentage of RSRZ outliers when reported. The viewer verifies the entry identifier and reads only the report header. The PDF link points to PDBe. These metrics are checks of the same deposited coordinates. Missing values are omitted.
+* [PDBe SIFTS](https://www.ebi.ac.uk/pdbe/docs/sifts/index.html) supplies per-entry mappings to UniProt, Pfam, InterPro, CATH and SCOP. Mappings are annotations. The protein link can lead to other constructs, species-specific isoforms and prepared samples. Up to 140 mappings are shown. Additional matches are flagged.
+* [GPCRdb](https://gpcrdb.org/) data carry [CC BY 4.0](https://docs.gpcrdb.org/legal_notice.html). Lookups use the deposited PDB ID. Additional experimental entries must share receptor, species and a nonempty, identical set of annotated ligand IDs. This filter cannot establish a preparation match. Receptor state models are loaded only when the GPCRdb record links that specific file. [AlphaFold2](https://doi.org/10.1038/s41586-021-03819-2) and [AlphaFold2-Multistate](https://doi.org/10.1002/prot.26382) are identified by the method citation on each model page. No ligand is transferred, no state is inferred from an edited field and no score is copied from a different set of coordinates.
+* The hosted chat accepts typed public validation numbers and state labels. Available public annotation summaries are kept in a bounded short-lived cache by PDB ID. Scoring, coordinates, annotation and preparation remain distinct. Unavailable sources and absent mappings are not negative experiments. Coverage varies by study, endpoint and upstream availability.
